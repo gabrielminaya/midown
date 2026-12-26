@@ -59,6 +59,10 @@ struct Finished: Identifiable, Codable, Equatable {
     var size: Int64
     var date: Date
     var uri: String?
+
+    /// `id` is aria2's gid, the same one the running download had. Rows need their own identity, or
+    /// SwiftUI keeps showing the old progress row once the download moves to the finished list.
+    var rowID: String { "finished-" + id }
 }
 
 final class AppSettings {
@@ -256,12 +260,16 @@ final class Store: ObservableObject {
     /// Cancels a download and sends its partial files to the Trash.
     func cancel(_ d: Download) {
         Task {
-            if d.status == "error" {
-                await run("aria2.removeDownloadResult", [d.id])
-            } else {
-                await run("aria2.forceRemove", [d.id])
+            do {
+                try await client.call(d.status == "error" ? "aria2.removeDownloadResult" : "aria2.forceRemove", [d.id])
+            } catch {
+                // It finished (or went away) before the click: never trash a complete file.
+                await refresh()
+                return
             }
+            await refresh()
             try? await Task.sleep(nanoseconds: 800_000_000)
+            guard !history.contains(where: { $0.id == d.id }) else { return }
             trashPartial(d)
         }
     }

@@ -61,7 +61,7 @@ struct ContentView: View {
             }
             list
         }
-        .frame(width: 440, height: 500)
+        .frame(width: 440)
         .overlay {
             if dropTarget {
                 RoundedRectangle(cornerRadius: 10).strokeBorder(Color.accentColor, lineWidth: 3).padding(4)
@@ -172,13 +172,14 @@ struct ContentView: View {
                     Text("Sin descargas").foregroundStyle(.secondary)
                     Text("Pega un enlace arriba o arrástralo aquí").font(.caption).foregroundStyle(.tertiary)
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 36)
             } else {
                 ScrollView {
                     LazyVStack(spacing: 0) {
                         ForEach(store.items) { d in
                             DownloadRow(d: d, store: store)
-                            Divider().padding(.leading, 52)
+                            if d.id != store.items.last?.id { Divider().padding(.leading, 52) }
                         }
                         if !store.history.isEmpty {
                             HStack {
@@ -190,16 +191,20 @@ struct ContentView: View {
                             .padding(.horizontal, 12)
                             .padding(.top, 10)
                             .padding(.bottom, 4)
-                            ForEach(store.history) { f in
+                            ForEach(store.history, id: \.rowID) { f in
                                 FinishedRow(f: f, store: store)
-                                Divider().padding(.leading, 52)
+                                if f.id != store.history.last?.id { Divider().padding(.leading, 52) }
                             }
                         }
                     }
+                    .padding(.bottom, 6)
                 }
+                // As tall as its rows, up to a limit; then it scrolls.
+                .scrollBounceBehavior(.basedOnSize)
+                .frame(maxHeight: 420)
+                .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .frame(maxHeight: .infinity)
     }
 
     // MARK: Input
