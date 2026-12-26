@@ -37,3 +37,7 @@ Para regenerar los iconos: `swift tools/make_icon.swift && iconutil -c icns AppI
 
 - macOS 14 Sonoma o posterior (Apple Silicon)
 - `aria2` de Homebrew
+
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE).
