@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "MiDown",
+  "version": "1.0",
+  "description": "Envía las descargas del navegador a MiDown.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8J2VEjM/hRY7ywek9j5TSu7sVtJfrdn8pAYD82DNCOf2a4aJejDU+/B6Kr/+Ngkw2POIntE+YA9lgRcEglhB0a8laF4Og6NhNO98LyDLo7ilqPgQkGkYNdnVP1mn6lHLwt6nBs/+lFFmbWJkzN5WWrRiEO6aaWmQe83L9CV9eAn5erkbLNaGSE0tOFr7Yx8wpMvSZIcS08MPz7dR3xqrUpXXKCNyhBVgrb3ESDrxqUcUg3XONXzrMWe07ac4xv6P9Wwqw4YeGdnNAocQTLcVQoX4TAjDZ+jy7EiWpISTVrX3i8H6qLa3YK1zcGkRx0/pEZpFmaMPCOSM0t340Knu2QIDAQAB",
+  "permissions": ["downloads", "nativeMessaging", "cookies", "storage", "contextMenus"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "MiDown: capturando descargas",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+}
